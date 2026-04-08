@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
+
 @media print {
   @page {
     size: A4 portrait;
@@ -45,5 +51,24 @@
   }
   .catalog-outer {
     background: white !important;
+  }
+  /* Force desktop layout for print */
+  .catalog-grid {
+    padding: 0 24px 24px !important;
+    gap: 28px 16px !important;
+  }
+  .catalog-grid[data-print-columns="3"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .catalog-grid[data-print-columns="4"] {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  .catalog-grid[data-print-columns="2"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* Keep product cards at fixed desktop size for print */
+  .product-card-image {
+    width: 130px !important;
+    max-width: 130px !important;
   }
 }

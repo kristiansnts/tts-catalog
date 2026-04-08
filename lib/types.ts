@@ -27,6 +27,7 @@ export interface Product {
   packing: string;
   cartonSize?: string;
   productSize?: string;
+  imageUrl?: string;
 }
 
 export interface CategoryGroupNode {

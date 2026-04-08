@@ -23,7 +23,8 @@ export default function ProductForm({ product, onSave, onCancel }: ProductFormPr
       category: "fruit-veg",
       packing: "",
       cartonSize: "",
-      productSize: ""
+      productSize: "",
+      imageUrl: ""
     }
   );
 
@@ -54,13 +55,13 @@ export default function ProductForm({ product, onSave, onCancel }: ProductFormPr
     <div style={{
       background: "white",
       borderRadius: 12,
-      padding: 24,
+      padding: window.innerWidth >= 640 ? 24 : 16,
       boxShadow: "0 2px 12px rgba(0,0,0,0.06)"
     }}>
       <h3 style={{ margin: "0 0 16px", fontSize: 16, fontWeight: 700 }}>
         {product ? "Edit Product" : "Add New Product"}
       </h3>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: window.innerWidth >= 640 ? "1fr 1fr" : "1fr", gap: 14 }}>
         <div>
           <label style={L}>Name (EN)</label>
           <input style={I} value={f.name} onChange={e => s("name", e.target.value)} />
@@ -122,13 +123,22 @@ export default function ProductForm({ product, onSave, onCancel }: ProductFormPr
             placeholder="32.5 x 26 x 12 cm"
           />
         </div>
-        <div style={{ gridColumn: "span 2" }}>
+        <div>
           <label style={L}>Product Size</label>
           <input
             style={I}
             value={f.productSize || ""}
             onChange={e => s("productSize", e.target.value)}
             placeholder="8 x 8 x 11 cm"
+          />
+        </div>
+        <div style={{ gridColumn: window.innerWidth >= 640 ? "span 2" : "span 1" }}>
+          <label style={L}>Image URL (Optional)</label>
+          <input
+            style={I}
+            value={f.imageUrl || ""}
+            onChange={e => s("imageUrl", e.target.value)}
+            placeholder="https://example.com/image.jpg"
           />
         </div>
       </div>

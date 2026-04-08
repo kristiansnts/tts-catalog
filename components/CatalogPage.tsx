@@ -15,6 +15,14 @@ interface CatalogPageProps {
 export function CatalogPage({ country, category, products, columns, pageNum }: CatalogPageProps) {
   if (!products.length) return null;
   const brand = findBrand(products[0]?.brand);
+  
+  // Responsive columns for screen only (print always uses desktop layout)
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+  const isTablet = typeof window !== 'undefined' && window.innerWidth >= 640 && window.innerWidth < 1024;
+  const responsiveColumns = isMobile ? 1 : isTablet ? 2 : columns;
+  
+  // For print, always use configured columns
+  const printColumns = columns;
 
   return (
     <div className="print-page" style={{
@@ -98,14 +106,18 @@ export function CatalogPage({ country, category, products, columns, pageNum }: C
       </div>
 
       {/* Product grid */}
-      <div style={{
-        flex: 1,
-        padding: "0 24px 24px",
-        display: "grid",
-        gridTemplateColumns: `repeat(${columns},1fr)`,
-        gap: "28px 16px",
-        alignContent: "start"
-      }}>
+      <div 
+        className="catalog-grid"
+        data-print-columns={printColumns}
+        style={{
+          flex: 1,
+          padding: isMobile ? "0 12px 12px" : "0 24px 24px",
+          display: "grid",
+          gridTemplateColumns: `repeat(${responsiveColumns},1fr)`,
+          gap: isMobile ? "16px 12px" : "28px 16px",
+          alignContent: "start"
+        }}
+      >
         {products.map(p => <PDFProductCard key={p.id} product={p} />)}
       </div>
 

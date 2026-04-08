@@ -135,15 +135,16 @@ export default function LayoutEditor({ layout, setLayout }: LayoutEditorProps) {
   };
 
   return (
-    <div style={{ display: "flex", gap: 14, height: "100%" }}>
+    <div style={{ display: "flex", gap: 14, height: "100%", flexDirection: window.innerWidth >= 768 ? "row" : "column" }}>
       <div style={{
-        width: 280,
+        width: window.innerWidth >= 768 ? 280 : "100%",
         background: "white",
         borderRadius: 10,
         boxShadow: "0 1px 4px rgba(0,0,0,0.05)",
         display: "flex",
         flexDirection: "column",
-        overflow: "hidden"
+        overflow: "hidden",
+        maxHeight: window.innerWidth >= 768 ? "none" : "400px"
       }}>
         <div style={{
           padding: "10px 14px",

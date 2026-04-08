@@ -58,12 +58,12 @@ export default function CatalogView() {
       {/* Cover */}
       <div className="catalog-cover" style={{
         background: "linear-gradient(140deg,#7F1D1D 0%,#991B1B 35%,#B91C1C 100%)",
-        minHeight: 380,
+        minHeight: window.innerWidth >= 640 ? 380 : 280,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: "50px 24px",
+        padding: window.innerWidth >= 640 ? "50px 24px" : "30px 16px",
         position: "relative",
         overflow: "hidden"
       }}>
@@ -72,7 +72,7 @@ export default function CatalogView() {
           right: 16,
           top: 40,
           bottom: 40,
-          display: "flex",
+          display: window.innerWidth >= 640 ? "flex" : "none",
           flexDirection: "column",
           gap: 6,
           opacity: 0.25
@@ -82,15 +82,15 @@ export default function CatalogView() {
           ))}
         </div>
         <div style={{
-          width: 90,
-          height: 90,
+          width: window.innerWidth >= 640 ? 90 : 70,
+          height: window.innerWidth >= 640 ? 90 : 70,
           borderRadius: "50%",
           border: "3px solid rgba(255,255,255,0.3)",
           background: "rgba(255,255,255,0.08)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 22,
+          fontSize: window.innerWidth >= 640 ? 22 : 18,
           fontWeight: 900,
           color: "white",
           marginBottom: 20,
@@ -99,20 +99,21 @@ export default function CatalogView() {
           TTS
         </div>
         <h1 style={{
-          fontSize: 38,
+          fontSize: window.innerWidth >= 640 ? 38 : 28,
           fontWeight: 900,
           color: "white",
           margin: 0,
-          letterSpacing: 5,
-          fontFamily: "'Playfair Display',serif"
+          letterSpacing: window.innerWidth >= 640 ? 5 : 3,
+          fontFamily: "'Playfair Display',serif",
+          textAlign: "center"
         }}>
           PRODUCT
         </h1>
         <p style={{
-          fontSize: 20,
+          fontSize: window.innerWidth >= 640 ? 20 : 14,
           color: "rgba(255,255,255,0.6)",
           margin: "4px 0 0",
-          letterSpacing: 7,
+          letterSpacing: window.innerWidth >= 640 ? 7 : 4,
           fontFamily: "'DM Sans',sans-serif"
         }}>
           CATALOGUE
@@ -124,10 +125,12 @@ export default function CatalogView() {
           maxWidth: 400,
           width: "100%",
           display: "flex",
+          flexDirection: window.innerWidth >= 640 ? "row" : "column",
           gap: 10,
-          alignItems: "center"
+          alignItems: "center",
+          padding: window.innerWidth >= 640 ? 0 : "0 16px"
         }}>
-          <div style={{ flex: 1, position: "relative" }}>
+          <div style={{ flex: 1, position: "relative", width: "100%" }}>
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
@@ -170,7 +173,9 @@ export default function CatalogView() {
             display: "flex",
             alignItems: "center",
             gap: 6,
-            whiteSpace: "nowrap"
+            whiteSpace: "nowrap",
+            width: window.innerWidth >= 640 ? "auto" : "100%",
+            justifyContent: "center"
           }}>
             🖨️ Print / Save PDF
           </button>
@@ -178,7 +183,7 @@ export default function CatalogView() {
       </div>
 
       {/* Pages */}
-      <div className="catalog-wrapper" style={{ maxWidth: 820, margin: "0 auto", padding: "40px 16px 60px" }}>
+      <div className="catalog-wrapper" style={{ maxWidth: 820, margin: "0 auto", padding: window.innerWidth >= 640 ? "40px 16px 60px" : "20px 12px 40px" }}>
         {(layout.children || []).map(section => {
           const country = findCountry(section.props?.countryId);
           if (!country) return null;
@@ -214,7 +219,8 @@ export default function CatalogView() {
       <Link href="/admin" className="no-print" style={{
         position: "fixed",
         bottom: 20,
-        right: 20,
+        right: window.innerWidth >= 640 ? 20 : 12,
+        left: window.innerWidth >= 640 ? "auto" : 12,
         zIndex: 1000,
         padding: "11px 18px",
         borderRadius: 10,
@@ -227,6 +233,7 @@ export default function CatalogView() {
         boxShadow: "0 6px 24px rgba(0,0,0,0.3)",
         display: "flex",
         alignItems: "center",
+        justifyContent: "center",
         gap: 6,
         fontFamily: "'DM Sans',sans-serif",
         textDecoration: "none"

@@ -111,13 +111,15 @@ export default function AdminPanel() {
       <div style={{
         background: "white",
         borderBottom: "1px solid #E5E7EB",
-        padding: "10px 20px",
+        padding: "10px 12px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         position: "sticky",
         top: 0,
-        zIndex: 100
+        zIndex: 100,
+        flexWrap: "wrap",
+        gap: 8
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{
@@ -134,35 +136,36 @@ export default function AdminPanel() {
           }}>
             TTS
           </div>
-          <div>
+          <div style={{ display: window.innerWidth < 640 ? "none" : "block" }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>Catalog Admin</div>
             <div style={{ fontSize: 10, color: "#9CA3AF" }}>SDUI Editor · {products.length} products</div>
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           {TB("products", "Products", "📦")}
           {TB("layout", "Layout", "🏗️")}
-          <div style={{ width: 1, height: 24, background: "#E5E7EB", margin: "0 4px" }} />
+          <div style={{ width: 1, height: 24, background: "#E5E7EB", margin: "0 4px", display: window.innerWidth < 640 ? "none" : "block" }} />
           <Link href="/catalog" style={{
-            padding: "9px 18px",
+            padding: "9px 12px",
             borderRadius: 8,
             border: "2px solid #B91C1C",
             background: "white",
             color: "#B91C1C",
             cursor: "pointer",
-            fontSize: 13,
+            fontSize: window.innerWidth < 640 ? 11 : 13,
             fontWeight: 700,
             display: "flex",
             alignItems: "center",
             gap: 5,
-            textDecoration: "none"
+            textDecoration: "none",
+            whiteSpace: "nowrap"
           }}>
-            👁️ Preview & Print
+            👁️ {window.innerWidth < 640 ? "Preview" : "Preview & Print"}
           </Link>
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "20px 16px" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "12px" }}>
         {tab === "products" && (
           editing ? (
             <ProductForm
@@ -172,7 +175,7 @@ export default function AdminPanel() {
             />
           ) : (
             <>
-              <div style={{ display: "flex", gap: 10, marginBottom: 16, alignItems: "center", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 8, marginBottom: 16, alignItems: "center", flexWrap: "wrap" }}>
                 <input
                   value={search}
                   onChange={e => setSearch(e.target.value)}
@@ -183,7 +186,8 @@ export default function AdminPanel() {
                     border: "1px solid #D1D5DB",
                     fontSize: 13,
                     outline: "none",
-                    width: 200
+                    flex: "1 1 150px",
+                    minWidth: 150
                   }}
                 />
                 <select
@@ -194,7 +198,8 @@ export default function AdminPanel() {
                     borderRadius: 8,
                     border: "1px solid #D1D5DB",
                     fontSize: 12,
-                    outline: "none"
+                    outline: "none",
+                    flex: "1 1 120px"
                   }}
                 >
                   <option value="all">All Countries</option>
@@ -210,7 +215,8 @@ export default function AdminPanel() {
                     borderRadius: 8,
                     border: "1px solid #D1D5DB",
                     fontSize: 12,
-                    outline: "none"
+                    outline: "none",
+                    flex: "1 1 120px"
                   }}
                 >
                   <option value="all">All Categories</option>
@@ -218,8 +224,7 @@ export default function AdminPanel() {
                     <option key={c.id} value={c.id}>{c.label}</option>
                   ))}
                 </select>
-                <div style={{ flex: 1 }} />
-                <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 600 }}>{filtered.length} items</span>
+                <span style={{ fontSize: 12, color: "#6B7280", fontWeight: 600, padding: "0 8px" }}>{filtered.length} items</span>
                 <button
                   onClick={() => setEditing("new")}
                   style={{
@@ -230,7 +235,8 @@ export default function AdminPanel() {
                     color: "white",
                     cursor: "pointer",
                     fontSize: 13,
-                    fontWeight: 700
+                    fontWeight: 700,
+                    whiteSpace: "nowrap"
                   }}
                 >
                   + Add Product
@@ -241,9 +247,10 @@ export default function AdminPanel() {
                 background: "white",
                 borderRadius: 10,
                 boxShadow: "0 1px 4px rgba(0,0,0,0.05)",
-                overflow: "hidden"
+                overflow: "auto"
               }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+                {/* Desktop Table */}
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, display: window.innerWidth >= 768 ? "table" : "none" }}>
                   <thead>
                     <tr style={{ background: "#F9FAFB", borderBottom: "1px solid #E5E7EB" }}>
                       {["Product", "Brand", "Country", "Category", "Barcode", "Packing", ""].map(h => (
@@ -328,6 +335,74 @@ export default function AdminPanel() {
                     })}
                   </tbody>
                 </table>
+
+                {/* Mobile Cards */}
+                <div style={{ display: window.innerWidth >= 768 ? "none" : "block" }}>
+                  {filtered.map(p => {
+                    const brand = findBrand(p.brand);
+                    const country = findCountry(p.country);
+                    const cat = findCat(p.category);
+                    return (
+                      <div key={p.id} style={{
+                        padding: 16,
+                        borderBottom: "1px solid #F3F4F6",
+                        background: "white"
+                      }}>
+                        <div style={{ fontWeight: 700, color: "#111", marginBottom: 4, fontSize: 14 }}>{p.name}</div>
+                        {p.nameCn && <div style={{ fontSize: 12, color: "#9CA3AF", marginBottom: 8 }}>{p.nameCn}</div>}
+                        <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 4 }}>
+                          <span style={{ fontWeight: 600 }}>Brand:</span> {brand?.label || "-"}
+                        </div>
+                        <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 4 }}>
+                          <span style={{ fontWeight: 600 }}>Country:</span> {country?.flag} {country?.label}
+                        </div>
+                        <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 4 }}>
+                          <span style={{ fontWeight: 600 }}>Category:</span> {cat?.label}
+                        </div>
+                        <div style={{ fontSize: 10, color: "#6B7280", marginBottom: 4, fontFamily: "monospace" }}>
+                          <span style={{ fontWeight: 600 }}>Barcode:</span> {p.barcode}
+                        </div>
+                        <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 12 }}>
+                          <span style={{ fontWeight: 600 }}>Packing:</span> {p.packing}
+                        </div>
+                        <div style={{ display: "flex", gap: 8 }}>
+                          <button
+                            onClick={() => setEditing(p)}
+                            style={{
+                              flex: 1,
+                              padding: "8px 12px",
+                              borderRadius: 6,
+                              border: "1px solid #D1D5DB",
+                              background: "white",
+                              cursor: "pointer",
+                              fontSize: 12,
+                              fontWeight: 600
+                            }}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => setProducts(prev => prev.filter(x => x.id !== p.id))}
+                            style={{
+                              flex: 1,
+                              padding: "8px 12px",
+                              borderRadius: 6,
+                              border: "1px solid #FCA5A5",
+                              background: "#FEF2F2",
+                              color: "#DC2626",
+                              cursor: "pointer",
+                              fontSize: 12,
+                              fontWeight: 600
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                
                 {filtered.length === 0 && (
                   <div style={{ padding: 32, textAlign: "center", color: "#9CA3AF", fontSize: 13 }}>
                     No products found
@@ -339,7 +414,7 @@ export default function AdminPanel() {
         )}
 
         {tab === "layout" && (
-          <div style={{ height: "calc(100vh - 120px)" }}>
+          <div style={{ height: window.innerWidth >= 768 ? "calc(100vh - 120px)" : "auto", minHeight: "60vh" }}>
             <LayoutEditor layout={layout} setLayout={setLayout} />
           </div>
         )}

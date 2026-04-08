@@ -19,14 +19,19 @@ export function PDFProductCard({ product }: { product: Product }) {
     .join("")
     .toUpperCase();
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-      <div style={{
-        width: 130,
+    <div className="product-card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <div className="product-card-image" style={{
+        width: isMobile ? "100%" : 130,
+        maxWidth: isMobile ? 200 : 130,
         height: 145,
         borderRadius: 8,
         marginBottom: 12,
-        background: `linear-gradient(155deg, ${accent}12, ${accent}25)`,
+        background: product.imageUrl 
+          ? `url(${product.imageUrl}) center/cover, linear-gradient(155deg, ${accent}12, ${accent}25)`
+          : `linear-gradient(155deg, ${accent}12, ${accent}25)`,
         border: `1.5px solid ${accent}18`,
         display: "flex",
         alignItems: "center",
@@ -43,22 +48,24 @@ export function PDFProductCard({ product }: { product: Product }) {
           background: accent,
           opacity: 0.5
         }} />
-        <div style={{
-          width: 58,
-          height: 58,
-          borderRadius: "50%",
-          border: `2px solid ${accent}30`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 17,
-          fontWeight: 800,
-          color: accent,
-          opacity: 0.45,
-          fontFamily: "'Noto Sans SC','DM Sans',sans-serif"
-        }}>
-          {initials}
-        </div>
+        {!product.imageUrl && (
+          <div style={{
+            width: 58,
+            height: 58,
+            borderRadius: "50%",
+            border: `2px solid ${accent}30`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 17,
+            fontWeight: 800,
+            color: accent,
+            opacity: 0.45,
+            fontFamily: "'Noto Sans SC','DM Sans',sans-serif"
+          }}>
+            {initials}
+          </div>
+        )}
       </div>
       <div style={{
         fontSize: 11.5,
