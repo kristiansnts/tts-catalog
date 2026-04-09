@@ -2,16 +2,20 @@
 
 A Server-Driven UI (SDUI) product catalog application for PT. TTS Mitra Abadi built with Next.js, TypeScript, and Tailwind CSS.
 
-## Features
+## ✨ Features
 
 - **Admin Panel** - Manage products and catalog layout
 - **Dynamic Catalog** - Server-driven UI that renders from JSON configuration
-- **PDF Export** - Print-friendly catalog pages with A4 layout
+- **PDF Viewer** - Real PDF generation and interactive viewing with navigation/zoom controls
+- **LocalStorage Persistence** - Automatic data caching for faster loads and offline PDF generation
+- **Dual View Modes** - Professional PDF viewer + HTML preview with search
 - **Search & Filters** - Search products by name, Chinese name, or barcode
 - **Multi-country Support** - Organize products by country and category
-- **Flexible Layout** - Drag-and-drop layout editor for customizing catalog structure
+- **Flexible Layout** - Layout editor for customizing catalog structure
+- **Download PDF** - Generate and download actual PDF files
+- **Print Ready** - Optimized for A4 printing
 
-## Getting Started
+## 🚀 Quick Start
 
 ### Installation
 
@@ -33,6 +37,55 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run build
 npm start
 ```
+
+## 📖 Documentation
+
+- **[QUICKSTART-USAGE.md](QUICKSTART-USAGE.md)** - Complete user guide
+- **[PDF-VIEWER-GUIDE.md](PDF-VIEWER-GUIDE.md)** - PDF viewer implementation details
+- **[LOCALSTORAGE.md](LOCALSTORAGE.md)** - LocalStorage implementation guide
+- **[ALL-ISSUES-RESOLVED.md](ALL-ISSUES-RESOLVED.md)** - Technical status and fixes
+- **[FINAL-SUMMARY.md](FINAL-SUMMARY.md)** - Complete implementation overview
+
+## 🎯 Key Features
+
+### 1. Admin Panel (`/admin`)
+- Add, edit, and delete products
+- Customize catalog layout (countries, categories, columns)
+- Search and filter products
+- Auto-save to localStorage and API
+- Real-time preview
+
+### 2. Catalog View (`/catalog`)
+
+**PDF View Mode (Default):**
+- Real PDF document generation
+- Interactive PDF viewer with controls
+- Page navigation (← Previous | Next →)
+- Zoom controls (50% - 200%)
+- Download PDF button
+- Professional viewing experience
+
+**HTML View Mode:**
+- Fast HTML preview
+- Live product search
+- Direct browser print
+- Instant rendering
+
+### 3. LocalStorage Integration
+- Instant data loading from browser cache
+- Automatic saving on every change
+- Offline capability
+- Export/import ready
+- API fallback
+
+## 🛠 Tech Stack
+
+- **Framework:** Next.js 16.2.2
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **PDF Generation:** @react-pdf/renderer
+- **PDF Viewing:** react-pdf (Mozilla PDF.js)
+- **Storage:** LocalStorage + JSON API
 
 ## Project Structure
 

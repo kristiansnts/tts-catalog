@@ -15,20 +15,12 @@ interface CatalogPageProps {
 export function CatalogPage({ country, category, products, columns, pageNum }: CatalogPageProps) {
   if (!products.length) return null;
   const brand = findBrand(products[0]?.brand);
-  
-  // Responsive columns for screen only (print always uses desktop layout)
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-  const isTablet = typeof window !== 'undefined' && window.innerWidth >= 640 && window.innerWidth < 1024;
-  const responsiveColumns = isMobile ? 1 : isTablet ? 2 : columns;
-  
-  // For print, always use configured columns
-  const printColumns = columns;
 
   return (
     <div className="print-page" style={{
       background: "white",
       borderRadius: 4,
-      boxShadow: "0 1px 8px rgba(0,0,0,0.07),0 0 1px rgba(0,0,0,0.1)",
+      boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
       marginBottom: 40,
       overflow: "hidden",
       minHeight: 700,
@@ -108,13 +100,13 @@ export function CatalogPage({ country, category, products, columns, pageNum }: C
       {/* Product grid */}
       <div 
         className="catalog-grid"
-        data-print-columns={printColumns}
+        data-print-columns={columns}
         style={{
           flex: 1,
-          padding: isMobile ? "0 12px 12px" : "0 24px 24px",
+          padding: "0 24px 24px",
           display: "grid",
-          gridTemplateColumns: `repeat(${responsiveColumns},1fr)`,
-          gap: isMobile ? "16px 12px" : "28px 16px",
+          gridTemplateColumns: `repeat(${columns},1fr)`,
+          gap: "28px 16px",
           alignContent: "start"
         }}
       >

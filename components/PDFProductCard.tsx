@@ -19,13 +19,10 @@ export function PDFProductCard({ product }: { product: Product }) {
     .join("")
     .toUpperCase();
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-
   return (
     <div className="product-card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
       <div className="product-card-image" style={{
-        width: isMobile ? "100%" : 130,
-        maxWidth: isMobile ? 200 : 130,
+        width: 130,
         height: 145,
         borderRadius: 8,
         marginBottom: 12,

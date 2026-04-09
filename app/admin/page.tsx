@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Product, CatalogLayout } from "@/lib/types";
 import { CATEGORIES, COUNTRIES, BRANDS } from "@/lib/data";
 import { findBrand, findCountry, findCat, uid } from "@/lib/utils";
+import { saveProducts, loadProducts, saveLayout, loadLayout } from "@/lib/storage";
 import Link from "next/link";
 import ProductForm from "@/components/ProductForm";
 import LayoutEditor from "@/components/LayoutEditor";
@@ -19,18 +20,35 @@ export default function AdminPanel() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/api/products").then(r => r.json()),
-      fetch("/api/layout").then(r => r.json())
-    ]).then(([prods, lay]) => {
-      setProducts(prods);
-      setLayout(lay);
+    // Try to load from localStorage first
+    const cachedProducts = loadProducts();
+    const cachedLayout = loadLayout();
+    
+    if (cachedProducts && cachedLayout) {
+      setProducts(cachedProducts);
+      setLayout(cachedLayout);
       setLoading(false);
-    });
+    } else {
+      // Fallback to API if no cached data
+      Promise.all([
+        fetch("/api/products").then(r => r.json()),
+        fetch("/api/layout").then(r => r.json())
+      ]).then(([prods, lay]) => {
+        setProducts(prods);
+        setLayout(lay);
+        // Save to localStorage for future use
+        saveProducts(prods);
+        saveLayout(lay);
+        setLoading(false);
+      });
+    }
   }, []);
 
   useEffect(() => {
     if (!loading && products.length > 0) {
+      // Save to localStorage
+      saveProducts(products);
+      // Also save to API
       fetch("/api/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -41,6 +59,9 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (!loading && layout) {
+      // Save to localStorage
+      saveLayout(layout);
+      // Also save to API
       fetch("/api/layout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -48,6 +69,8 @@ export default function AdminPanel() {
       });
     }
   }, [layout, loading]);
+
+
 
   if (loading || !layout) {
     return (
@@ -144,6 +167,7 @@ export default function AdminPanel() {
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           {TB("products", "Products", "📦")}
           {TB("layout", "Layout", "🏗️")}
+          {TB("settings", "Settings", "⚙️")}
           <div style={{ width: 1, height: 24, background: "#E5E7EB", margin: "0 4px", display: window.innerWidth < 640 ? "none" : "block" }} />
           <Link href="/catalog" style={{
             padding: "9px 12px",
@@ -418,6 +442,7 @@ export default function AdminPanel() {
             <LayoutEditor layout={layout} setLayout={setLayout} />
           </div>
         )}
+
       </div>
     </div>
   );
